@@ -46,3 +46,11 @@ New direct text-mode input measurements (`RC5_TEXT_INPUT_MEASUREMENTS.csv`) show
 4. Apply verified ROM changes and commit to the existing draft GitHub PR #1, without merging.
 
 The demo GIF is a **schematic illustration** of nominal X2/Y3 joystick against unaccelerated mouse; it is not a captured GID image. The PNG is calculated from machine-model instruction counts rather than hardware timings.
+
+## Confirmed color-font path (additional executed regression)
+
+The actual CPU emulator executed the monitor's `EMT16 233` switch to 32-column color text, then `EMT16 221` (red), `222` (green), `223` (blue), and `224` (black) followed by printing glyphs via EMT16. The test `test_rc5_font_color_machine.py` compared **every screen-memory byte** and all observed foreground color transitions for 64-column and 32-column sequences. RC3, RC4 ANDOS ABI FIX2 and RC4 X2Y3 results were exactly identical; all assertions PASS. Four distinct foreground color patterns were verified in color mode. Screenshot `RC5_ACTUAL_ROM_COLOR_TEXT.png` comes from machine-model video RAM, not GID; the RGB palette used for visualization is approximate. This directly proves that the legacy color-text capability still runs in RC4, while enhanced RC8F_COLOR behavior remains unverified because its separate source was not available.
+
+## Expanded regression result
+
+`test_final_xy3.py` PASS: 256 native EMT6/EMT16 full-VRAM comparisons, 2048 external EMT6 ABI comparisons, 3584 text/GRAF/mouse/manual vector-length bypass comparisons. `final_test_abi2_entries.py` PASS, `final_test_abi2_macro.py` PASS (30 macro sequences × four ROMs), tape model PASS (52 + 96 cases and 16 failures), speed measurement PASS (32 event comparisons). These were run in separate calls after the long all-in-one runner timed out; system-wide GID and real hardware tests are still unavailable.
