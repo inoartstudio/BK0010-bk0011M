@@ -1,0 +1,5 @@
+PASS 256 input comparisons: mouse and ZAP/STIR delay unchanged; text/GRAF joystick wait halved. State equality.
+native 0o0 speed min/max 1.9534667287110283 1.9554674749358825 delay pairs [(8200, 4100)]
+native 0o225 speed min/max 1.7008777852802162 1.742489270386266 delay pairs [(2080, 1040)]
+native 0o226 speed min/max 1.0 1.0 delay pairs [(1040, 1040), (2080, 2080)]
+native 0o227 speed min/max 1.0 1.0 delay pairs [(1040, 1040), (2080, 2080)]
