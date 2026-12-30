@@ -1,0 +1,3 @@
+PASS 512 combinations + 768 all printable character cases: exact VRAM write traces, public EMT registers and PS
+PASS cold boot clears COL64; font 017 unchanged, pre/post trace output files
+PASS native EMT16 230 ON/OFF in both widths and graphics states, unchanged screen

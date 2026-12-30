@@ -1,0 +1,11 @@
+; BK loader file starts at 001000. Monitor S1000.
+.ASECT
+.=1000
+TSTB @#57
+BEQ DONE
+MOV R0,-(SP)
+MOV #230,R0
+EMT 16
+MOV (SP)+,R0
+DONE: RTS PC
+.END
